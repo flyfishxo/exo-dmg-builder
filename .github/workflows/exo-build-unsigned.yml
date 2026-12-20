@@ -153,10 +153,10 @@ jobs:
       - name: Add Kimi K2.7-Code model card
         run: |
           set -euo pipefail
-          CARD="resources/inference_model_cards/moonshotai--Kimi-K2.7-Code.toml"
+          CARD="resources/inference_model_cards/kimi/moonshotai--Kimi-K2.7-Code.toml"
           mkdir -p resources/inference_model_cards
           curl -fsSL --retry 3 \
-            "https://raw.githubusercontent.com/exo-explore/exo/main/resources/inference_model_cards/moonshotai--Kimi-K2.7-Code.toml" \
+            "https://raw.githubusercontent.com/exo-explore/exo/main/resources/inference_model_cards/kimi/moonshotai--Kimi-K2.7-Code.toml" \
             -o /tmp/k27_raw.toml
           echo "--- 上游原始卡片 ---"
           cat /tmp/k27_raw.toml
