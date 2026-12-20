@@ -95,7 +95,7 @@ jobs:
           # ⚠️ 2026-10 上游变更：pyproject 的 [tool.uv.sources] 已把 darwin 的 mlx 指向
           #    git = ml-explore/mlx.git @ 0e3ff364（为修复 fast-synch 张量并行死锁）。
           #    这一步会现场 clone + 编译 MLX（C++/Metal），耗时远超前几版，属预期行为。
-          uv sync --all-packages
+          uv sync --all-packages --extra mlx
           uv run python -c "import mlx; print('mlx OK ->', mlx.__file__, mlx.__version__ if hasattr(mlx,'__version__') else '')"
 
 
@@ -137,7 +137,7 @@ jobs:
       #   中间的 sync-clean 会把 mlx 装回来；拆开步骤执行必须自己补这一步。
       - name: Re-sync mlx before packaging
         run: |
-          uv sync --all-packages
+          uv sync --all-packages --extra mlx
           uv run python -c "import mlx; print('mlx OK ->', mlx.__file__)"
 
       # ============================================================
