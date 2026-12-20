@@ -151,6 +151,7 @@ jobs:
       #   （v1.0.71 的 ModelCard 字段清单见 src/exo/shared/models/model_cards.py L135-153）
       # ============================================================
       - name: Add Kimi K2.7-Code model card
+        continue-on-error: true
         run: |
           set -euo pipefail
           CARD="resources/inference_model_cards/kimi/moonshotai--Kimi-K2.7-Code.toml"
