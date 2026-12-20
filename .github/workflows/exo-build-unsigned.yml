@@ -102,9 +102,9 @@ jobs:
       - name: Compute version
         run: |
           SHA=$(git rev-parse --short HEAD)
-          echo "EXO_VERSION=1.0.71-k2.7patch" >> "$GITHUB_ENV"
+          echo "EXO_VERSION=1.0.71-dsv41-1214" >> "$GITHUB_ENV"
           echo "EXO_BUILD_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-          echo "产物版本号：1.0.71-k2.7patch（v1.0.71 源码 + K2.7 卡片）"
+          echo "产物版本号：1.0.71-dsv41-1214（v1.0.71 源码 + K2.7 卡片）"
 
       - name: Build Rust bindings
         run: just rust-rebuild
