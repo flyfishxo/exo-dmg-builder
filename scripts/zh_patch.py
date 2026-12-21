@@ -52,6 +52,11 @@ def main():
         if rel not in files:
             misses.append(("missing-file", rel, old[:60]))
             continue
+        if old.startswith('"') and old.endswith('"') and not (
+            new.startswith('"') and new.endswith('"')
+        ):
+            misses.append(("bad-replacement-quoting", rel, old[:80]))
+            continue
         s = files[rel]
         n = s.count(old)
         if n == 0:
