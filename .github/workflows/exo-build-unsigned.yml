@@ -56,6 +56,13 @@ jobs:
           ref: ${{ inputs.ref }}
           fetch-depth: 0
 
+      - name: Apply zh-Hans localization patch
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/flyfishxo/exo-dmg-builder/main/scripts/zh_patch.py" -o /tmp/zh_patch.py
+          curl -fsSL "https://raw.githubusercontent.com/flyfishxo/exo-dmg-builder/main/scripts/zh_patch_data.py" -o /tmp/zh_patch_data.py
+          python3 /tmp/zh_patch.py app/EXO/EXO
+
       - name: Show environment
         run: |
           sw_vers
@@ -102,9 +109,9 @@ jobs:
       - name: Compute version
         run: |
           SHA=$(git rev-parse --short HEAD)
-          echo "EXO_VERSION=1.0.71-dsv41-1214" >> "$GITHUB_ENV"
+          echo "EXO_VERSION=1.0.71-dsv41-1214-zh" >> "$GITHUB_ENV"
           echo "EXO_BUILD_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-          echo "产物版本号：1.0.71-dsv41-1214（v1.0.71 源码 + K2.7 卡片）"
+          echo "产物版本号：1.0.71-dsv41-1214-zh（v1.0.71 源码 + K2.7 卡片 + 简体中文汉化）"
 
       - name: Build Rust bindings
         run: just rust-rebuild
